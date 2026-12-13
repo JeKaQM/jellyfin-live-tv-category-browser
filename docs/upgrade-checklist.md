@@ -8,6 +8,17 @@ The default Web version restriction remains unchanged. Administrators can explic
 
 The compatibility response distinguishes the saved preference (`bundledWebVersionOverrideEnabled`) from an override actually being used (`bundledWebVersionOverrideActive`). On a tested server the preference can be enabled while the active flag remains false. Keep scheduled drift checks and explicit version declarations: an override is a user's risk decision, not a substitute for compatibility maintenance. Real-server checks exercise the admin settings page, on/off transitions, persistence and rejected non-admin writes.
 
+## Native-login smoke-test synchronization
+
+The stable Web login template shows its manual-login button before the public-user
+lookup finishes. Clicking that initial button can expose a form that the pending
+lookup then clears or hides. Browser smoke tests now wait for either the
+lookup's automatically shown form or rendered public-user cards before choosing
+manual login. Delayed nonempty and empty lookup regressions cover both paths.
+Home navigation matches the actual home hash rather than a login redirect query;
+the visible `My Media` check remains required. Timeouts, authentication, settings
+persistence, server coverage and supported versions remain unchanged.
+
 ## Upcoming Web API context migration
 
 Upstream Web master commit `4c23d9728ea8566337ed0b7ff29dd658b06e86e5`

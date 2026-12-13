@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium, expect } from '@playwright/test';
-import { waitForManualLogin } from './browser-login.mjs';
+import { isNativeHomeUrl, waitForManualLogin } from './browser-login.mjs';
 
 const baseUrl = process.env.LTVC_TEST_URL;
 const action = process.env.LTVC_TEST_SETTINGS_ACTION;
@@ -25,7 +25,7 @@ try {
     await page.locator('#txtManualName').fill(process.env.LTVC_TEST_ADMIN_USERNAME);
     await page.locator('#txtManualPassword').fill(process.env.LTVC_TEST_ADMIN_PASSWORD);
     await page.locator('.manualLoginForm button[type="submit"]').click();
-    await page.waitForURL(/home/);
+    await page.waitForURL(isNativeHomeUrl);
     await page.getByText('My Media', { exact: true }).waitFor({ state: 'visible' });
     await page.evaluate(() => { window.location.hash = '/configurationpage?name=LiveTvCategoriesConfig'; });
     await page.locator('#LiveTvCategoriesConfigPage').waitFor({ state: 'visible' });
